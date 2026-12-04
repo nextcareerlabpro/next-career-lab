@@ -17,8 +17,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const url = `https://upgradeyourresume.com/blog/${post.slug}`;
   return {
-    title: `${post.title} | UpgradeYourResume Blog`,
-    description: post.description,
+    // seoTitle / seoDescription keep the search snippet short; the page still shows the full title
+    title: { absolute: (post.seoTitle ?? post.title).length <= 42 ? `${post.seoTitle ?? post.title} | UpgradeYourResume` : (post.seoTitle ?? post.title) },
+    description: post.seoDescription ?? post.description,
     alternates: { canonical: url },
     openGraph: {
       title: post.title,

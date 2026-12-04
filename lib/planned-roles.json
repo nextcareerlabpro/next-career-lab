@@ -1,0 +1,19 @@
+{
+  "_note": "Roles planned but NOT built yet (no page content). Moved out of job-roles-data.json on 4 Dec 2026 because those URLs returned 404. Hermes Phase 2 builds full pages from this list, one at a time, after approval.",
+  "PLANNED_ROLES": [
+    { "slug": "frontend-react-developer", "roleName": "Frontend React Developer" },
+    { "slug": "backend-node-developer", "roleName": "Backend Node Developer" },
+    { "slug": "business-analyst", "roleName": "Business Analyst" },
+    { "slug": "ui-ux-designer", "roleName": "UI/UX Product Designer" },
+    { "slug": "machine-learning-engineer", "roleName": "Machine Learning Engineer" },
+    { "slug": "cybersecurity-analyst", "roleName": "Cybersecurity Analyst" },
+    { "slug": "human-resources-recruiter", "roleName": "HR Recruiter" },
+    { "slug": "financial-analyst", "roleName": "Financial Analyst" },
+    { "slug": "sales-account-executive", "roleName": "Sales Account Executive" },
+    { "slug": "qa-automation-tester", "roleName": "QA Automation Tester" },
+    { "slug": "scrum-master-agile-coach", "roleName": "Scrum Master" },
+    { "slug": "customer-success-manager", "roleName": "Customer Success Manager" },
+    { "slug": "data-engineer", "roleName": "Data Engineer" },
+    { "slug": "android-mobile-developer", "roleName": "Android Mobile Developer" }
+  ]
+}

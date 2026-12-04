@@ -2,6 +2,7 @@ export interface JobRole {
   slug: string;
   roleName: string;
   title: string;
+  lastUpdated?: string; // YYYY-MM-DD of the last real content change (sitemap lastmod)
   shortDescription: string;
   metaDescription: string;
   category: string;
@@ -102,7 +103,7 @@ export const jobRoles: JobRole[] = [
   {
     slug: 'data-analyst',
     roleName: 'Data Analyst',
-    title: 'Data Analyst Resume Guide: High-Scoring ATS Keywords & Bullets (2026)',
+    title: 'Data Analyst Resume: ATS Keywords & Bullet Examples (2026)',
     shortDescription: 'Tailored for BI analysts, SQL wizards, and visualization specialists targeting high-growth teams.',
     metaDescription: 'Optimize your Data Analyst resume with targeted SQL, Tableau, PowerBI keywords, and revenue-impacting metric formulas. Free ATS instant scan available.',
     category: 'Data & Analytics',
@@ -167,7 +168,7 @@ export const jobRoles: JobRole[] = [
   {
     slug: 'product-manager',
     roleName: 'Product Manager',
-    title: 'Product Manager ATS Resume Guide: Metrics, Keywords & Frameworks (2026)',
+    title: 'Product Manager Resume: ATS Keywords & Metrics (2026)',
     shortDescription: 'High-impact resume framework for Associate PMs, Technical PMs, and Senior Product Managers.',
     metaDescription: 'Stand out in competitive PM recruitment. Discover high-scoring ATS keywords for Product Management: PRDs, OKRs, customer retention, and unit economics.',
     category: 'Product & Strategy',
@@ -231,7 +232,7 @@ export const jobRoles: JobRole[] = [
   {
     slug: 'devops-cloud-engineer',
     roleName: 'DevOps & Cloud Engineer',
-    title: 'DevOps & Cloud Engineer ATS Resume: Kubernetes, CI/CD, AWS/GCP (2026)',
+    title: 'DevOps & Cloud Engineer Resume: ATS Keywords (2026)',
     shortDescription: 'Infrastructure, SRE, and Cloud platform resume optimization for modern cloud architectures.',
     metaDescription: 'Optimize your DevOps resume for top tech screening. High-ranking keywords for Docker, Kubernetes, Terraform, AWS, Prometheus, and 99.99% uptime metrics.',
     category: 'Cloud & Infrastructure',
@@ -295,7 +296,7 @@ export const jobRoles: JobRole[] = [
   {
     slug: 'digital-marketing-specialist',
     roleName: 'Digital Marketing Specialist',
-    title: 'Digital Marketing Specialist Resume: Performance, SEO & CAC Formulas (2026)',
+    title: 'Digital Marketing Resume: ATS Keywords & Examples (2026)',
     shortDescription: 'High-converting resume framework for Performance Marketers, SEO Leads, and Growth Hackers.',
     metaDescription: 'Boost your Digital Marketing resume ATS score. High-impact keywords for Google Ads, Meta Ads, SEO ranking, ROAS, CAC reduction, and analytics.',
     category: 'Marketing & Growth',
@@ -355,7 +356,7 @@ export const jobRoles: JobRole[] = [
   {
     slug: 'full-stack-developer',
     roleName: 'Full Stack Developer',
-    title: 'Full Stack Developer Resume Guide: MERN / Next.js / Cloud ATS Keywords (2026)',
+    title: 'Full Stack Developer Resume: MERN & Next.js Keywords (2026)',
     shortDescription: 'Modern full-stack engineering resume tailored for Next.js, Node.js, TypeScript, and distributed systems.',
     metaDescription: 'Optimize your Full Stack Developer resume. Discover top keywords for Next.js, React, Node.js, PostgreSQL, Docker, and pass technical screening algorithms.',
     category: 'Engineering & Tech',

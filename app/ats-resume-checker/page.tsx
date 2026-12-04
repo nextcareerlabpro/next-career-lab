@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Free ATS Resume Checker — Instant ATS Score | Upgrade Your Resume",
+  title: "Free ATS Resume Checker — Instant ATS Score in 30 Seconds",
   description:
-    "Check your resume's ATS score free. Upload your resume, paste a job description, and see exactly which keywords you're missing. Beat ATS filters and get more interviews.",
+    "Check your resume's ATS score free. Upload your resume, paste a job description and see exactly which keywords you're missing. Beat ATS filters.",
   alternates: { canonical: "https://upgradeyourresume.com/ats-resume-checker" },
   openGraph: {
     title: "Free ATS Resume Checker — Instant ATS Score",

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { jobRoles } from "../../lib/jobRoles";
 
 export const metadata: Metadata = {
-  title: "ATS Resume Guides & Keywords by Job Role (2026 Directory) | Upgrade Your Resume",
+  title: "ATS Resume Guides & Keywords by Job Role (2026)",
   description:
     "Browse role-specific ATS resume templates, must-have technical keywords, bullet formulas, and salary insights for 20+ top career fields.",
   alternates: {

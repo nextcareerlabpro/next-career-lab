@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://upgradeyourresume.com"),
   title: "Upgrade Your Resume — Free ATS Resume Analyzer & AI Career Tools",
   description:
-    "Check your ATS score for free. AI Resume Writer, Cover Letter Generator, LinkedIn Optimizer and Job Description Analyzer. Get hired faster with AI-powered career tools.",
+    "Check your ATS score free. AI Resume Writer, Cover Letter Generator, LinkedIn Optimizer and Job Description Analyzer to help you get hired faster.",
   authors: [{ name: "Upgrade Your Resume" }],
   openGraph: {
     title: "Upgrade Your Resume — Free ATS Resume Analyzer & AI Career Tools",
@@ -121,18 +121,23 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }}
         />
       </head>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
-        strategy="afterInteractive"
-      />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
-        `}
-      </Script>
+      {/* GA loads only when the id is set (a build without it used to emit gtag ?id=undefined) */}
+      {process.env.NEXT_PUBLIC_GA_ID && (
+        <>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+            strategy="afterInteractive"
+          />
+          <Script id="google-analytics" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
+            `}
+          </Script>
+        </>
+      )}
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

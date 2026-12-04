@@ -2,6 +2,8 @@ export interface BlogPost {
   slug: string;
   title: string;
   description: string;
+  seoTitle?: string; // <= 60 chars, used in <title> when the display title is longer
+  seoDescription?: string; // <= 160 chars, used in meta description
   publishDate: string;
   readTime: number;
   category: string;
@@ -16,6 +18,7 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-beat-ats-resume-filters",
+    seoTitle: "How to Beat ATS Filters & Get Your Resume Noticed (2026)",
     title: "How to Beat ATS Filters and Get Your Resume Noticed in 2026",
     description: "75% of resumes are rejected by ATS before a human reads them. Learn exactly how ATS works and what changes will get your resume through the filter every time.",
     publishDate: "2026-04-15",
@@ -88,6 +91,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "resume-mistakes-that-get-you-rejected",
+    seoTitle: "10 Resume Mistakes That Get You Rejected (and Fixes)",
     title: "10 Resume Mistakes That Get You Rejected Instantly (And How to Fix Them)",
     description: "Discover the 10 most common resume mistakes that recruiters see every day, why each one hurts your chances, and exactly how to fix them.",
     publishDate: "2026-04-22",
@@ -158,6 +162,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-write-a-cover-letter-that-gets-interviews",
+    seoTitle: "How to Write a Cover Letter That Gets Interviews (2026)",
+    seoDescription: "Most cover letters are ignored. Learn the structure, opening lines and closing techniques that make recruiters read on, with examples.",
     title: "How to Write a Cover Letter That Actually Gets Interviews in 2026",
     description: "Most cover letters are ignored. Learn the proven structure, opening lines, and closing techniques that make recruiters stop and read — with examples you can use today.",
     publishDate: "2026-04-29",
@@ -225,6 +231,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "linkedin-profile-optimization-guide",
+    seoTitle: "LinkedIn Profile Optimization: Complete Guide (2026)",
+    seoDescription: "A complete LinkedIn profile gets far more recruiter views. The exact process to optimize every section and rank in recruiter searches.",
     title: "LinkedIn Profile Optimization: The Complete Guide to Getting Noticed by Recruiters",
     description: "A fully optimized LinkedIn profile gets 40x more opportunities than an incomplete one. Here's the exact process to optimize every section and rank in recruiter searches.",
     publishDate: "2026-05-02",
@@ -307,6 +315,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-tailor-resume-for-every-job",
+    seoTitle: "How to Tailor Your Resume for Every Job (Fast Method)",
+    seoDescription: "Tailoring your resume raises your callback rate. A fast, repeatable system to customize your resume in under 20 minutes per job.",
     title: "How to Tailor Your Resume for Every Job (Without Starting from Scratch Each Time)",
     description: "Tailoring your resume for each application increases your callback rate by 3x. Here's a fast, repeatable system to customize your resume in under 20 minutes per application.",
     publishDate: "2026-05-03",
@@ -371,6 +381,8 @@ export const blogPosts: BlogPost[] = [
   // ── New posts added for SEO (Task 6) ─────────────────────────────────────────
   {
     slug: "how-to-pass-ats-resume-2026",
+    seoTitle: "How to Pass ATS in 2026: Step-by-Step Guide",
+    seoDescription: "A step-by-step guide to passing ATS resume filters in 2026: keywords, formatting, file type and the checks recruiters' software runs.",
     title: "How to Pass ATS in 2026: The Complete Step-by-Step Guide",
     description:
       "ATS systems rejected 75% of resumes before a human sees them. Here is the exact, up-to-date process to write an ATS-optimized resume that passes every filter in 2026.",
@@ -452,6 +464,8 @@ export const blogPosts: BlogPost[] = [
 
   {
     slug: "ai-cover-letter-tips",
+    seoTitle: "AI Cover Letter Tips: Write Letters That Get Interviews",
+    seoDescription: "How to use AI to write cover letters that sound like you and get interviews: prompts, editing checklist and mistakes to avoid.",
     title: "AI Cover Letter Tips: How to Use AI to Write Cover Letters That Get Interviews",
     description:
       "AI can write your cover letter in seconds — but only if you know how to prompt it correctly. Here are the exact techniques that produce recruiter-ready cover letters, not generic templates.",
@@ -522,6 +536,8 @@ export const blogPosts: BlogPost[] = [
 
   {
     slug: "linkedin-profile-tips-for-freshers",
+    seoTitle: "LinkedIn Profile Tips for Freshers With No Experience",
+    seoDescription: "LinkedIn tips for freshers: headline, About section, skills and projects that get recruiters to notice you even with no work experience.",
     title: "LinkedIn Profile Tips for Freshers: How to Get Noticed by Recruiters with No Experience",
     description:
       "No work experience does not mean no LinkedIn presence. Here are the exact steps freshers should take to build a LinkedIn profile that attracts recruiters and internship opportunities.",

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "AI Cover Letter Generator — Free Personalized Cover Letters | Upgrade Your Resume",
+  title: "Free AI Cover Letter Generator — Personalized in Seconds",
   description:
     "Generate a personalized, recruiter-ready cover letter in seconds with AI. Paste the job description and get a tailored cover letter — completely free.",
   alternates: { canonical: "https://upgradeyourresume.com/cover-letter-generator" },

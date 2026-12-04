@@ -1084,7 +1084,7 @@ export default function TemplatesPage() {
         <div style={{ position: "absolute", inset: 0, borderRadius: "50%", border: "4px solid transparent", borderTopColor: "#059669", animation: "spin 0.8s linear infinite" }} />
       </div>
       <div style={{ textAlign: "center" }}>
-        <p style={{ fontSize: "16px", fontWeight: 700, color: "#059669", margin: "0 0 4px" }}>Loading Resume Templates</p>
+        <h1 style={{ fontSize: "16px", fontWeight: 700, color: "#059669", margin: "0 0 4px" }}>Free ATS Resume Templates</h1>
         <p style={{ fontSize: "13px", color: "#9ca3af", margin: 0 }}>Setting up your workspace...</p>
       </div>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
@@ -1188,7 +1188,7 @@ export default function TemplatesPage() {
             {/* GALLERY VIEW */}
             {step === "gallery" && (
               <>
-                <p className="tmpl-card-title">📄 Resume Templates</p>
+                <h1 className="tmpl-card-title">📄 Resume Templates</h1>
                 <p className="tmpl-subtitle">Choose a template — AI will fill it from your uploaded resume. All fields are editable before downloading.</p>
 
                 {noResumeWarning && (

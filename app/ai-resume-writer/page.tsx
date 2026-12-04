@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "AI Resume Writer Free — Rewrite Your Resume in Seconds | Upgrade Your Resume",
+  title: "AI Resume Writer Free — Rewrite Your Resume in Seconds",
   description:
     "AI resume writer that rewrites your resume for any job description. Adds missing keywords, improves ATS score, and makes your resume recruiter-ready — free.",
   alternates: { canonical: "https://upgradeyourresume.com/ai-resume-writer" },

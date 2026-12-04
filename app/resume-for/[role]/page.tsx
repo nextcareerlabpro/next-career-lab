@@ -31,7 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `https://upgradeyourresume.com/resume-for/${role.slug}`;
 
   return {
-    title: `${role.title} | Upgrade Your Resume`,
+    // Brand suffix only when the whole title still fits in ~60 characters (Google cuts the rest)
+    title: { absolute: role.title.length <= 38 ? `${role.title} | Upgrade Your Resume` : role.title },
     description: role.metaDescription,
     alternates: {
       canonical: canonicalUrl,
