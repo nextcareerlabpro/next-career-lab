@@ -30,7 +30,13 @@ export interface JobRole {
   faqs: { question: string; answer: string }[];
 }
 
-export const jobRoles: JobRole[] = [
+import extraRolesJson from './roles-extra.json';
+
+// Roles written by Hermes (Phase 2, approved on Telegram) live in roles-extra.json,
+// so new pages never require editing this TypeScript file.
+const extraRoles = extraRolesJson as unknown as JobRole[];
+
+const baseRoles: JobRole[] = [
   {
     slug: 'software-engineer-fresher',
     roleName: 'Software Engineer Fresher',
@@ -413,6 +419,12 @@ export const jobRoles: JobRole[] = [
       }
     ]
   }
+];
+
+const baseSlugs = new Set(baseRoles.map((r) => r.slug));
+export const jobRoles: JobRole[] = [
+  ...baseRoles,
+  ...extraRoles.filter((r) => r && r.slug && !baseSlugs.has(r.slug)),
 ];
 
 export function getRoleBySlug(slug: string): JobRole | undefined {
