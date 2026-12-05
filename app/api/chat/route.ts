@@ -35,7 +35,7 @@ async function offersText(): Promise<string> {
       .filter((c) => c.code && !String(c.code).toUpperCase().startsWith("PVT"))
       .filter((c) => !c.validTill || new Date(c.validTill) >= now)
       .filter((c) => !(c.usageLimit > 0 && (c.usedCount || 0) >= c.usageLimit))
-      .slice(0, 5)
+      .slice(0, 8)
       .map((c) => {
         const val = c.type === "percent" ? `${c.value}% off` : `Rs ${c.value} off`;
         const till = c.validTill ? ` (valid till ${new Date(c.validTill).toDateString().slice(4)})` : "";
@@ -76,7 +76,7 @@ export async function POST(req: Request) {
         model: await groqTextModel(),
         temperature: 0.3,
         max_tokens: 350,
-        messages: [{ role: "system", content: CHAT_SYSTEM_PROMPT + "\nCURRENT OFFERS (share these when users ask about price, discount or offers; never make up others):\n" + (await offersText()) }, ...messages],
+        messages: [{ role: "system", content: CHAT_SYSTEM_PROMPT + "\nCURRENT OFFERS (when users ask about price, discount, coupon or offers, list EVERY offer below, one bullet each, so they can pick the best; never make up others):\n" + (await offersText()) }, ...messages],
       }),
     });
     const d = await r.json();
