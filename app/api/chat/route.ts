@@ -1,3 +1,4 @@
+import { groqTextModel } from "@/lib/groqModel";
 import { NextResponse } from "next/server";
 import { CHAT_SYSTEM_PROMPT } from "@/lib/chatKnowledge";
 
@@ -45,7 +46,7 @@ export async function POST(req: Request) {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + process.env.GROQ_API_KEY },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: await groqTextModel(),
         temperature: 0.3,
         max_tokens: 350,
         messages: [{ role: "system", content: CHAT_SYSTEM_PROMPT }, ...messages],

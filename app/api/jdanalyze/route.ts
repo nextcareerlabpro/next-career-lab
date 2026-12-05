@@ -1,3 +1,4 @@
+import { groqTextModel } from "@/lib/groqModel";
 import { NextResponse } from "next/server";
 import { adminAuth, adminDb } from "@/lib/firebaseAdmin";
 
@@ -45,7 +46,7 @@ export async function POST(req: Request) {
         Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: await groqTextModel(),
         messages: [
           {
             role: "user",
