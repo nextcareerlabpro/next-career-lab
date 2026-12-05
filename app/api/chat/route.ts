@@ -20,6 +20,33 @@ function limited(ip: string): boolean {
 
 type Msg = { role: "user" | "assistant"; content: string };
 
+// Live offers from the admin Coupon Management (Firestore "coupons"), cached 10 min.
+// Codes starting with "PVT" are private (influencer/partner) and are never shown by the chat.
+let offers: { text: string; at: number } | null = null;
+async function offersText(): Promise<string> {
+  if (offers && Date.now() - offers.at < 10 * 60 * 1000) return offers.text;
+  let text = "No public coupon is active right now.";
+  try {
+    const { adminDb } = await import("@/lib/firebaseAdmin");
+    const snap = await adminDb.collection("coupons").where("active", "==", true).get();
+    const now = new Date();
+    const lines = snap.docs
+      .map((d) => d.data())
+      .filter((c) => c.code && !String(c.code).toUpperCase().startsWith("PVT"))
+      .filter((c) => !c.validTill || new Date(c.validTill) >= now)
+      .filter((c) => !(c.usageLimit > 0 && (c.usedCount || 0) >= c.usageLimit))
+      .slice(0, 5)
+      .map((c) => {
+        const val = c.type === "percent" ? `${c.value}% off` : `Rs ${c.value} off`;
+        const till = c.validTill ? ` (valid till ${new Date(c.validTill).toDateString().slice(4)})` : "";
+        return `- Code ${String(c.code).toUpperCase()}: ${val} on Pro plans${till}. Apply it on the billing tab at checkout.`;
+      });
+    if (lines.length) text = lines.join("\n");
+  } catch {}
+  offers = { text, at: Date.now() };
+  return text;
+}
+
 export async function POST(req: Request) {
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   if (limited(ip)) {
@@ -49,7 +76,7 @@ export async function POST(req: Request) {
         model: await groqTextModel(),
         temperature: 0.3,
         max_tokens: 350,
-        messages: [{ role: "system", content: CHAT_SYSTEM_PROMPT }, ...messages],
+        messages: [{ role: "system", content: CHAT_SYSTEM_PROMPT + "\nCURRENT OFFERS (share these when users ask about price, discount or offers; never make up others):\n" + (await offersText()) }, ...messages],
       }),
     });
     const d = await r.json();
