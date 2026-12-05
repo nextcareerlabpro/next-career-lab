@@ -87,7 +87,7 @@ export async function POST(req: Request) {
       }),
     });
     const d = await r.json();
-    const reply = d?.choices?.[0]?.message?.content?.trim();
+    const reply = d?.choices?.[0]?.message?.content?.replace(/\*\*|__|^#+\s*/gm, "").trim();
     if (!reply) throw new Error(`groq ${r.status} ${String(d?.error?.code || d?.error?.type || "")}`.slice(0, 60));
     return NextResponse.json({ reply });
   } catch (e) {
