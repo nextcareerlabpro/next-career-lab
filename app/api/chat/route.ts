@@ -19,6 +19,11 @@ function limited(ip: string): boolean {
 }
 
 type Msg = { role: "user" | "assistant"; content: string };
+const LANG_RULE: Record<string, string> = {
+  en: "\nLANGUAGE: The user chose English. Reply in English (switch only if they clearly write in another language).",
+  hinglish: "\nLANGUAGE: The user chose Hinglish. Reply in Hinglish (Hindi words in Roman letters, mixed with English).",
+  hi: "\nLANGUAGE: The user chose Hindi. Reply in Hindi (Devanagari script); keep tool names and prices in English.",
+};
 
 // Live offers from the admin Coupon Management (Firestore "coupons"), cached 10 min.
 // Codes starting with "PVT" are private (influencer/partner) and are never shown by the chat.
@@ -53,8 +58,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ reply: "Aap bahut jaldi messages bhej rahe hain. Thodi der baad try karein." }, { status: 429 });
   }
   let messages: Msg[] = [];
+  let lang = "en";
   try {
     const body = await req.json();
+    if (["en", "hinglish", "hi"].includes(body.lang)) lang = body.lang;
     messages = (Array.isArray(body.messages) ? body.messages : [])
       .filter((m: Msg) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
       .slice(-10)
@@ -76,7 +83,7 @@ export async function POST(req: Request) {
         model: await groqTextModel(),
         temperature: 0.3,
         max_tokens: 350,
-        messages: [{ role: "system", content: CHAT_SYSTEM_PROMPT + "\nCURRENT OFFERS (when users ask about price, discount, coupon or offers, list EVERY offer below, one bullet each, so they can pick the best; never make up others):\n" + (await offersText()) }, ...messages],
+        messages: [{ role: "system", content: CHAT_SYSTEM_PROMPT + LANG_RULE[lang] + "\nCURRENT OFFERS (when users ask about price, discount, coupon or offers, list EVERY offer below, one bullet each, so they can pick the best; never make up others):\n" + (await offersText()) }, ...messages],
       }),
     });
     const d = await r.json();
