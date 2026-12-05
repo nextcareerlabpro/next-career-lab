@@ -665,6 +665,9 @@ export default function Page() {
     if (saved && valid.includes(saved)) setTab(saved);
     // Capture referral code from URL and persist it
     const params = new URLSearchParams(window.location.search);
+    // Deep link to a tab, e.g. /?tab=billing (used by the chat assistant and site links)
+    const urlTab = params.get("tab") as TabType | null;
+    if (urlTab && valid.includes(urlTab)) switchTab(urlTab);
     const ref = params.get("ref");
     if (ref) {
       localStorage.setItem("ref_code", ref.toUpperCase());

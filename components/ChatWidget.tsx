@@ -33,6 +33,15 @@ const UI: Record<Lang, { hello: string; sugg: string[]; ph: string; send: string
 };
 const LABEL: Record<Lang, string> = { en: "English", hinglish: "Hinglish", hi: "हिंदी" };
 
+// Turn site URLs in replies into clickable links (text only, no HTML injection)
+function linkify(s: string) {
+  return s.split(/(https:\/\/upgradeyourresume\.com\S*)/g).map((p, i) =>
+    /^https:\/\/upgradeyourresume\.com/.test(p)
+      ? <a key={i} href={p.replace(/[).,]+$/, "")} className="font-semibold underline">{p.includes("tab=billing") ? "View plans & pay →" : p}</a>
+      : p
+  );
+}
+
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<Lang>("en");
@@ -105,9 +114,9 @@ export default function ChatWidget() {
         <div
           role="dialog"
           aria-label="Chat with Upgrade Your Resume"
-          className="fixed bottom-0 right-0 z-50 flex h-[100dvh] w-full flex-col bg-white shadow-2xl sm:bottom-5 sm:right-5 sm:h-[560px] sm:w-[380px] sm:rounded-2xl"
+          className="fixed bottom-0 right-0 z-50 flex h-[100dvh] w-full flex-col border-4 border-indigo-600 bg-white shadow-2xl sm:bottom-5 sm:right-5 sm:h-[560px] sm:w-[380px] sm:rounded-2xl"
         >
-          <div className="rounded-t-2xl bg-indigo-600 px-4 py-3 text-white">
+          <div className="bg-indigo-600 px-4 py-3 text-white sm:rounded-t-xl">
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-bold leading-tight">Aarya · Upgrade Your Resume</p>
@@ -132,7 +141,7 @@ export default function ChatWidget() {
             {msgs.map((m, i) => (
               <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <div className={"max-w-[85%] whitespace-pre-wrap rounded-2xl px-3 py-2 " + (m.role === "user" ? "bg-indigo-600 text-white" : "bg-gray-100 text-gray-900")}>
-                  {m.content}
+                  {linkify(m.content)}
                 </div>
               </div>
             ))}
