@@ -114,9 +114,10 @@ export default function ChatWidget() {
         <div
           role="dialog"
           aria-label="Chat with Upgrade Your Resume"
-          className="fixed bottom-0 right-0 z-50 flex h-[100dvh] w-full flex-col border-4 border-indigo-600 bg-white shadow-2xl sm:bottom-5 sm:right-5 sm:h-[560px] sm:w-[380px] sm:rounded-2xl"
+          className="fixed bottom-0 right-0 z-[9999] box-border flex h-[100dvh] w-full flex-col overflow-hidden border-4 border-indigo-600 bg-white shadow-2xl sm:bottom-4 sm:right-4 sm:h-[min(560px,calc(100dvh-2rem))] sm:w-[min(380px,calc(100vw-2rem))] sm:rounded-2xl"
+          style={{ boxSizing: "border-box" }}
         >
-          <div className="bg-indigo-600 px-4 py-3 text-white sm:rounded-t-xl">
+          <div className="shrink-0 bg-indigo-600 px-4 py-3 text-white">
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-bold leading-tight">Aarya · Upgrade Your Resume</p>
