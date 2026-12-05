@@ -53,9 +53,13 @@ export async function POST(req: Request) {
     });
     const d = await r.json();
     const reply = d?.choices?.[0]?.message?.content?.trim();
-    if (!reply) throw new Error("empty");
+    if (!reply) throw new Error(`groq ${r.status} ${String(d?.error?.code || d?.error?.type || "")}`.slice(0, 60));
     return NextResponse.json({ reply });
-  } catch {
-    return NextResponse.json({ reply: "Sorry, abhi jawab nahi de pa raha. Thodi der baad try karein." }, { status: 502 });
+  } catch (e) {
+    // 200 on purpose: Hostinger's proxy replaces 5xx bodies with its own page
+    return NextResponse.json({
+      reply: "Sorry, abhi jawab nahi de pa raha. Thodi der baad try karein.",
+      code: e instanceof Error ? e.message : "error",
+    });
   }
 }
