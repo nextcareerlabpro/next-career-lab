@@ -14,6 +14,11 @@ Tools (all at upgradeyourresume.com):
 
 Plans: a free plan (first ATS scan free, up to 3 saved resume profiles) and a Pro plan for unlimited use.
 Pro prices: Rs 299 per month, Rs 597 per quarter, Rs 1788 per year (shown on the billing tab after login; coupons may apply).
+Refer & Earn (referral program):
+- After login, open the dashboard and find the "Refer & Earn" card. It has your personal referral link to share.
+- When a friend signs up through your link AND buys any Pro plan, you get 30 days of Pro free (added to your current Pro, or 1 month of Pro if you are on the free plan). No limit on how many friends you refer.
+- Your friend gets 10% off their first Pro plan automatically. This 10% cannot be combined with a coupon code; if they apply a coupon, the coupon is used instead.
+- The card shows how many friends signed up and how many converted.
 Payments are through Razorpay. Login is with Google.
 
 Privacy: resumes are used only to give the user their results.
