@@ -22,6 +22,8 @@ Refer & Earn (referral program):
 - The card shows how many friends signed up and how many converted.
 Payments are through Razorpay. Login is with Google.
 
+Follow us: Instagram @upgradeyourresume, LinkedIn https://www.linkedin.com/company/144215681/ , YouTube @upgradeyourresume.
+
 Privacy: resumes are used only to give the user their results.
 Contact: the user can ask to talk to a human; the team replies by email.
 `;
