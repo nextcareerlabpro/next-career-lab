@@ -1,3 +1,5 @@
+import extraPostsJson from "./blog-extra.json";
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -15,7 +17,7 @@ export interface BlogPost {
   cta: { text: string; href: string };
 }
 
-export const blogPosts: BlogPost[] = [
+const basePosts: BlogPost[] = [
   {
     slug: "how-to-beat-ats-resume-filters",
     seoTitle: "How to Beat ATS Filters & Get Your Resume Noticed (2026)",
@@ -612,6 +614,14 @@ export const blogPosts: BlogPost[] = [
     cta: { text: "Optimize My LinkedIn Free →", href: "https://upgradeyourresume.com" },
   },
 ];
+
+// Posts written by Hermes (Phase 2 Step C, approved on Telegram) live in blog-extra.json,
+// so new posts never require editing this TypeScript file. Base slugs win on a clash.
+const extraPosts = (extraPostsJson as unknown as BlogPost[]).filter(
+  (p) => p && p.slug && Array.isArray(p.sections) && !basePosts.some((b) => b.slug === p.slug)
+);
+
+export const blogPosts: BlogPost[] = [...basePosts, ...extraPosts];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find(p => p.slug === slug);
