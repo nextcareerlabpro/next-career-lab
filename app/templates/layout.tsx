@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeoOverride } from "../../lib/seoOverrides";
 
 // /templates/page.tsx is a client component, so its SEO metadata lives here.
 // Without this the page inherited the home page title and its canonical pointed to "/".
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Free ATS Resume Templates — Edit & Download as PDF",
   description:
     "Pick an ATS-friendly resume template. AI fills it from your existing resume, every field stays editable, and you download a clean PDF in minutes.",
@@ -19,3 +20,5 @@ export const metadata: Metadata = {
 export default function TemplatesLayout({ children }: { children: React.ReactNode }) {
   return children;
 }
+
+export const metadata: Metadata = withSeoOverride("/templates", baseMetadata);

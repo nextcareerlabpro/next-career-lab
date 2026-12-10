@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { withSeoOverride } from "../../lib/seoOverrides";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "AI Resume Writer Free — Rewrite Your Resume in Seconds",
   description:
     "AI resume writer that rewrites your resume for any job description. Adds missing keywords, improves ATS score, and makes your resume recruiter-ready — free.",
@@ -219,3 +220,5 @@ export default function AIResumeWriterPage() {
     </>
   );
 }
+
+export const metadata: Metadata = withSeoOverride("/ai-resume-writer", baseMetadata);

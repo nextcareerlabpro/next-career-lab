@@ -2,7 +2,9 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { jobRoles, getRoleBySlug, getAllRoleSlugs } from "../../../lib/jobRoles";
+import { getRoleBySlug, getAllRoleSlugs } from "../../../lib/jobRoles";
+import { withSeoOverride } from "../../../lib/seoOverrides";
+import { relatedLinks } from "../../../lib/internalLinks";
 import {
   getBreadcrumbSchema,
   getFaqSchema,
@@ -30,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const canonicalUrl = `https://upgradeyourresume.com/resume-for/${role.slug}`;
 
-  return {
+  return withSeoOverride(`/resume-for/${role.slug}`, {
     // Brand suffix only when the whole title still fits in ~60 characters (Google cuts the rest)
     title: { absolute: role.title.length <= 38 ? `${role.title} | Upgrade Your Resume` : role.title },
     description: role.metaDescription,
@@ -49,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: role.title,
       description: role.metaDescription,
     },
-  };
+  });
 }
 
 export default async function RoleResumePage({ params }: Props) {
@@ -60,7 +62,11 @@ export default async function RoleResumePage({ params }: Props) {
     notFound();
   }
 
-  const relatedRoles = jobRoles.filter((r) => r.slug !== role.slug).slice(0, 4);
+  const links = relatedLinks(
+    `/resume-for/${role.slug}`,
+    `${role.roleName} ${role.roleName} ${role.category} ${role.targetKeywords.join(" ")} ${role.hardSkills.slice(0, 8).join(" ")}`,
+    { role: 4, blog: 3, category: role.category },
+  );
 
   const breadcrumbData = getBreadcrumbSchema([
     { name: "Home", item: "/" },
@@ -332,16 +338,32 @@ export default async function RoleResumePage({ params }: Props) {
               Explore Other Job Roles
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {relatedRoles.map((r) => (
+              {links.role.map((r) => (
                 <Link
-                  key={r.slug}
-                  href={`/resume-for/${r.slug}`}
+                  key={r.href}
+                  href={r.href}
                   className="p-3 rounded-xl bg-slate-800/30 border border-slate-800/60 hover:border-blue-500/40 hover:bg-slate-800/60 transition-all text-xs text-slate-300 font-medium block"
                 >
-                  {r.roleName} Resume →
+                  {r.title.replace(/ Guide$/, "")} →
                 </Link>
               ))}
             </div>
+            {links.blog.length > 0 && (
+              <>
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400 pt-4">
+                  Helpful Resume Articles
+                </h2>
+                <ul className="space-y-2">
+                  {links.blog.map((b) => (
+                    <li key={b.href}>
+                      <Link href={b.href} className="text-sm text-blue-400 hover:text-blue-300 transition-colors">
+                        {b.title} →
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
         </div>
       </main>

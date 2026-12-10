@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { withSeoOverride } from "../../lib/seoOverrides";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "LinkedIn Profile Optimizer Free — Get Found by Recruiters",
   description:
     "Optimize your LinkedIn profile for free with AI. Rewrite your headline and About section to rank higher in recruiter searches and get 40x more profile views.",
@@ -250,3 +251,5 @@ export default function LinkedInOptimizerPage() {
     </>
   );
 }
+
+export const metadata: Metadata = withSeoOverride("/linkedin-optimizer", baseMetadata);

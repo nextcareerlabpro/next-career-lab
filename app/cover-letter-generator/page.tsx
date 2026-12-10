@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { withSeoOverride } from "../../lib/seoOverrides";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Free AI Cover Letter Generator — Personalized in Seconds",
   description:
     "Generate a personalized, recruiter-ready cover letter in seconds with AI. Paste the job description and get a tailored cover letter — completely free.",
@@ -218,3 +219,5 @@ export default function CoverLetterGeneratorPage() {
     </>
   );
 }
+
+export const metadata: Metadata = withSeoOverride("/cover-letter-generator", baseMetadata);

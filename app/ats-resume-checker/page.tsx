@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { withSeoOverride } from "../../lib/seoOverrides";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Free ATS Resume Checker — Instant ATS Score in 30 Seconds",
   description:
     "Check your resume's ATS score free. Upload your resume, paste a job description and see exactly which keywords you're missing. Beat ATS filters.",
@@ -256,3 +257,5 @@ export default function ATSResumeCheckerPage() {
     </>
   );
 }
+
+export const metadata: Metadata = withSeoOverride("/ats-resume-checker", baseMetadata);

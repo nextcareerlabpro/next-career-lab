@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { blogPosts, getPostBySlug } from "../../../lib/blogPosts";
 import type { Metadata } from "next";
+import { withSeoOverride } from "../../../lib/seoOverrides";
+import { relatedLinks } from "../../../lib/internalLinks";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -16,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(slug);
   if (!post) return {};
   const url = `https://upgradeyourresume.com/blog/${post.slug}`;
-  return {
+  return withSeoOverride(`/blog/${post.slug}`, {
     // seoTitle / seoDescription keep the search snippet short; the page still shows the full title
     title: { absolute: (post.seoTitle ?? post.title).length <= 42 ? `${post.seoTitle ?? post.title} | UpgradeYourResume` : (post.seoTitle ?? post.title) },
     description: post.seoDescription ?? post.description,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.title,
       description: post.description,
     },
-  };
+  });
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -176,40 +178,52 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         {/* Related posts */}
-        <RelatedPosts currentSlug={post.slug} currentCategory={post.category} />
+        <RelatedPosts post={post} />
       </article>
     </main>
   );
 }
 
-function RelatedPosts({ currentSlug, currentCategory }: { currentSlug: string; currentCategory: string }) {
-  const related = blogPosts
-    .filter((p) => p.slug !== currentSlug && p.category === currentCategory)
-    .slice(0, 2);
-
-  const others = related.length < 2
-    ? blogPosts.filter((p) => p.slug !== currentSlug && p.category !== currentCategory).slice(0, 2 - related.length)
-    : [];
-
-  const posts = [...related, ...others].slice(0, 2);
-  if (posts.length === 0) return null;
+function RelatedPosts({ post }: { post: NonNullable<ReturnType<typeof getPostBySlug>> }) {
+  const text = `${post.title} ${post.description} ${post.sections.map((s) => s.heading ?? "").join(" ")}`;
+  const links = relatedLinks(`/blog/${post.slug}`, text, { blog: 4, role: 3, tool: 2, category: post.category });
+  if (links.blog.length === 0 && links.role.length === 0) return null;
 
   return (
-    <div className="mt-12">
-      <h3 className="text-base font-semibold text-gray-900 mb-4">More Articles</h3>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {posts.map((p) => (
-          <Link
-            key={p.slug}
-            href={`/blog/${p.slug}`}
-            className="group bg-white border border-gray-200 rounded-xl p-4 hover:border-blue-300 hover:shadow-sm transition-all"
-          >
-            <span className="text-xs text-blue-600 font-medium">{p.category}</span>
-            <p className="mt-1 text-sm font-medium text-gray-900 group-hover:text-blue-600 leading-snug">{p.title}</p>
-            <p className="mt-1 text-xs text-gray-400">{p.readTime} min read</p>
-          </Link>
-        ))}
-      </div>
+    <div className="mt-12 space-y-8">
+      {links.blog.length > 0 && (
+        <div>
+          <h3 className="text-base font-semibold text-gray-900 mb-4">More Articles</h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {links.blog.map((p) => (
+              <Link
+                key={p.href}
+                href={p.href}
+                className="group bg-white border border-gray-200 rounded-xl p-4 hover:border-blue-300 hover:shadow-sm transition-all"
+              >
+                <span className="text-xs text-blue-600 font-medium">{p.meta}</span>
+                <p className="mt-1 text-sm font-medium text-gray-900 group-hover:text-blue-600 leading-snug">{p.title}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+      {(links.role.length > 0 || links.tool.length > 0) && (
+        <div>
+          <h3 className="text-base font-semibold text-gray-900 mb-3">Related guides &amp; free tools</h3>
+          <div className="flex flex-wrap gap-2">
+            {[...links.role, ...links.tool].map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="text-sm bg-white border border-gray-200 rounded-full px-3 py-1.5 text-gray-700 hover:border-blue-300 hover:text-blue-600 transition-colors"
+              >
+                {l.title} →
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

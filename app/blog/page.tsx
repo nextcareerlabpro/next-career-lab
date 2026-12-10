@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { blogPosts } from "../../lib/blogPosts";
 import type { Metadata } from "next";
+import { withSeoOverride } from "../../lib/seoOverrides";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Career & Resume Tips Blog | UpgradeYourResume",
   description: "Expert guides on resume writing, ATS optimization, cover letters, and LinkedIn to help you land your next job faster.",
   alternates: { canonical: "https://upgradeyourresume.com/blog" },
@@ -82,3 +83,5 @@ export default function BlogPage() {
     </main>
   );
 }
+
+export const metadata: Metadata = withSeoOverride("/blog", baseMetadata);

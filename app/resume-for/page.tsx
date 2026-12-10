@@ -1,9 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
+import { withSeoOverride } from "../../lib/seoOverrides";
 import Link from "next/link";
 import { jobRoles } from "../../lib/jobRoles";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "ATS Resume Guides & Keywords by Job Role (2026)",
   description:
     "Browse role-specific ATS resume templates, must-have technical keywords, bullet formulas, and salary insights for 20+ top career fields.",
@@ -121,3 +122,5 @@ export default function ResumeForDirectoryPage() {
     </>
   );
 }
+
+export const metadata: Metadata = withSeoOverride("/resume-for", baseMetadata);
